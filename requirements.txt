@@ -1,0 +1,5 @@
+trafilatura
+pyyaml
+mutagen
+hypothesis
+pytest
