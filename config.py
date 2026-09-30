@@ -16,6 +16,7 @@ DEFAULT_CONFIG = {
     "feed_description": "Articles converted to audio",
     "feed_url": "https://your-netlify-site.netlify.app",
     "netlify_site_name": "your-netlify-site",
+    "netlify_site_id": "",
     "max_episodes": 50,
     "voice_map": [
         {"domain": "nytimes.com", "voice": "af_bella"},
@@ -40,6 +41,7 @@ feed_title: My Article Podcast
 feed_description: Articles converted to audio
 feed_url: https://your-netlify-site.netlify.app
 netlify_site_name: your-netlify-site
+netlify_site_id: ""
 max_episodes: 50
 voice_map:
   - domain: nytimes.com
@@ -85,6 +87,7 @@ class Config:
     feed_description: str
     feed_url: str
     netlify_site_name: str
+    netlify_site_id: str = ""
     max_episodes: int = 50
     voice_map: list = field(default_factory=list)
 
@@ -152,6 +155,7 @@ def load_config(config_path: str = CONFIG_PATH) -> Config:
         feed_description=raw.get("feed_description", ""),
         feed_url=raw.get("feed_url", ""),
         netlify_site_name=raw.get("netlify_site_name", ""),
+        netlify_site_id=raw.get("netlify_site_id") or "",
         max_episodes=raw["max_episodes"],
         voice_map=raw.get("voice_map") or [],
     )
